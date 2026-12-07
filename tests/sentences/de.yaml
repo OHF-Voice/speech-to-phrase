@@ -23,7 +23,10 @@ sentences:
   - "mach alle Lampen aus"
   - "die Lichter anschalten"
   - "schalte die Lichter in dem Büro aus"
+  - "mach die Lichter in dem Büro an"
   - "schalte das Licht aus"
+  - "das Licht einschalten"
+  - "Lichter an"
   - "stelle die Helligkeit auf 50 prozent"
   - "stelle die Helligkeit von dem Büro auf 50 prozent"
   - "Büro Helligkeit auf 50 prozent stellen"
@@ -90,6 +93,7 @@ sentences:
   - "nächster Titel"
   - "nächster Song"
   - "pause Lautsprecher"
+  - "den Lautsprecher fortsetzen"
   - "nächster Titel auf dem Lautsprecher"
   - "überspringe dieses Lied auf dem Lautsprecher"
 

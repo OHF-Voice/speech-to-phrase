@@ -41,13 +41,17 @@ data:
       - "weather"
 
   # # lights (area)
-  - "[alle|die] (lichter|lampen) (an|ein|aus)(schalten|machen)"
-  - "(schalt|mach)[e] [alle|die] (lichter|lampen) (an|ein|aus)"
-  - "(schalt|mach)[e] [alle|die] (lichter|lampen) in [der|dem] {area} (an|ein|aus)"
-  - "[schalte ][das ]licht[er] [(an|ein|aus|einschalten|schalten|machen|ausschalten)]"
+  - "[alle|die] (lichter|lampen) ((an|ein|aus)schalten|(an|aus)machen)"
+  - "schalt[e] [alle|die] (lichter|lampen) (an|ein|aus)"
+  - "mach[e] [alle|die] (lichter|lampen) (an|aus)"
+  - "schalt[e] [alle|die] (lichter|lampen) in [der|dem] {area} (an|ein|aus)"
+  - "mach[e] [alle|die] (lichter|lampen) in [der|dem] {area} (an|aus)"
+  - "[schalte ][das ]licht (an|ein|aus)"
+  - "[das ]licht (ein|aus)schalten"
+  - "lichter (an|ein|aus)"
 
   - "stell[e] [die] helligkeit [hier] auf {brightness} prozent"
-  - "stell[e] [die] helligkeit von [der|dem] {area} auf {brightness} prozent"
+  - "stell[e] [die] helligkeit (von [dem]|in [der|dem]|im) {area} auf {brightness} prozent"
   - "{area} helligkeit auf {brightness} prozent [stellen]"
 
   - "stell[e] [die] lichter [hier] auf {color}"
@@ -113,9 +117,9 @@ data:
       - "scene"
 
   # timers
-  - "<timer_set> [einen|ein] {seconds} Sekunden Timer"
-  - "<timer_set> [einen|ein] {minutes} Minuten Timer"
-  - "<timer_set> [einen|ein] {hours} Stunden Timer"
+  - "<timer_set> [einen] {seconds} Sekunden Timer"
+  - "<timer_set> [einen] {minutes} Minuten Timer"
+  - "<timer_set> [einen] {hours} Stunden Timer"
   - "<timer_set> [einen|ein] Timer (auf|für) {seconds} Sekunden"
   - "<timer_set> [einen|ein] Timer (auf|für) 1 Minute"
   - "<timer_set> [einen|ein] Timer (auf|für) {minutes} Minuten"
@@ -137,17 +141,18 @@ data:
 
   # Medien
   - "(pause|Weiter|fortsetzen)"
-  - "nächster [(Titel|Song|Eintrag)]"
+  - "nächster [(Titel|Song)]"
   - sentences:
-      - "(pause|fortsetzen) [den] {name}"
-      - "nächster [(Titel|Eintrag)] auf [dem] {name}"
+      - "pause [den] {name}"
+      - "[den] {name} fortsetzen"
+      - "nächster [Titel] auf [dem] {name}"
       - "überspringe (das|dieses) Lied auf [dem] {name}"
     domains:
       - "media_player"
 
   # temperature
   - "wie[ (hoch|niedrig)] ist die temperatur"
-  - "wie[ (hoch|niedrig)] ist die temperatur (in|im) [der|dem] {area}"
+  - "wie[ (hoch|niedrig)] ist die temperatur (in [der|dem]|im) {area}"
   - "wie (warm|kalt) ist es[ hier]"
   - sentences:
       - "wie warm ist [(der|die|das)] {name}"
