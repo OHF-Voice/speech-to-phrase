@@ -1,6 +1,7 @@
 import io
 import re
 import shlex
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -354,8 +355,16 @@ lists:
     with io.StringIO(intents_str) as intents_file:
         intents = Intents.from_yaml(intents_file)
 
-    fst = intents_to_fst(intents, number_language="en").remove_spaces()
     tools = SETTINGS.tools
+    missing = [
+        program
+        for program in ("fstcompile", "ngramcount", "ngrammake", "ngramperplexity")
+        if not shutil.which(program, path=tools.extended_env["PATH"])
+    ]
+    if missing:
+        pytest.skip(f"No OpenFST/OpenGrm: {missing}")
+
+    fst = intents_to_fst(intents, number_language="en").remove_spaces()
 
     with tempfile.TemporaryDirectory() as temp_dir_str:
         temp_dir = Path(temp_dir_str)
