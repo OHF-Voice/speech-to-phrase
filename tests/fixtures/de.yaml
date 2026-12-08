@@ -10,6 +10,7 @@ fixtures:
   areas:
     - name: "Küchen"
     - name: "Büro"
+    - name: "Garage"
 
   entities:
     - name: "New York"
@@ -26,6 +27,9 @@ fixtures:
     - name: "Außenluftfeuchtigkeit"
       domain: "sensor"
 
+    - name: "Gewächshaus"
+      domain: "sensor"
+
     - name: "Garagentor"
       domain: "cover"
 
@@ -40,3 +44,6 @@ fixtures:
 
     - name: "Haushalt"
       domain: "todo"
+
+    - name: "Lautsprecher"
+      domain: "media_player"

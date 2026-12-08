@@ -4,25 +4,54 @@ language: "de"
 sentences:
   # cancel
   - "vergiss es"
+  - "stop"
 
   # date and time
   - "wie spät ist es"
   - "wie viel uhr ist es"
   - "welchen tag haben wir heute"
   - "welches datum ist heute"
+  - "Was ist heute für ein Tag"
 
   # weather
   - "wie ist das Wetter"
   - "wie ist das Wetter in New York"
   - "was für Wetter hat es in New York"
 
+  # lights (area)
+  - "schalte die Lichter an"
+  - "mach alle Lampen aus"
+  - "die Lichter anschalten"
+  - "schalte die Lichter in dem Büro aus"
+  - "schalte das Licht aus"
+  - "stelle die Helligkeit auf 50 prozent"
+  - "stelle die Helligkeit von dem Büro auf 50 prozent"
+  - "Büro Helligkeit auf 50 prozent stellen"
+  - "stelle die Lichter auf rot"
+  - "stelle die Farbe von den Lichtern auf grün"
+  - "stelle Lichter in dem Büro auf blau"
+
+  # lights (name)
+  - "stelle die Helligkeit von der Lampe auf 50 prozent"
+  - "die Lampe Helligkeit auf 50 prozent"
+  - "Lampe auf 50 prozent"
+  - "stelle die Farbe von der Lampe auf rot"
+  - "Lampe auf rot"
+
   # doors and windows
+  - "schließe die Rollläden in dem Büro"
+  - "öffne die Büro Jalousien"
+  - "die Rollläden im Büro schließen"
+  - "die Büro Jalousien öffnen"
   - "öffne das Garagentor"
   - "schließ das Garagentor"
+  - "öffne das Garagentor in der Garage"
+  - "ist das Garagentor offen"
 
   # generic on/off
   - "schalte die Lampe an"
   - "mach die Lampe aus"
+  - "schalte die Lampe in dem Büro an"
 
   # scripts and scenes
   - "aktiviere Batteriewarnung Skript"
@@ -37,6 +66,12 @@ sentences:
   - "setze einen Timer auf 1 Stunde und 1 Minute"
   - "stelle Timer für 1 Stunde und 5 Minuten"
   - "erstelle einen Timer auf 3 Stunden und 5 Minuten"
+  - "starte einen 2 Stunden Timer"
+  - "stelle einen 5 Minuten Timer"
+  - "starte 30 Sekunden Timer"
+  - "2 Stunden Timer"
+  - "5 Minuten Timer bitte"
+  - "30 Sekunden Timer"
 
   - "beende Timer"
   - "stoppe alle Timer"
@@ -54,6 +89,18 @@ sentences:
   - "Weiter"
   - "nächster Titel"
   - "nächster Song"
+  - "pause Lautsprecher"
+  - "nächster Titel auf dem Lautsprecher"
+  - "überspringe dieses Lied auf dem Lautsprecher"
+
+  # temperature
+  - "wie ist die Temperatur"
+  - "wie hoch ist die Temperatur im Büro"
+  - "wie warm ist es"
+  - "wie warm ist der EcoBee"
+
+  # sensors
+  - "wie hoch ist die Temperatur von dem Gewächshaus"
 
   # todo
   - "füge Putzen der Haushalt Liste hinzu"

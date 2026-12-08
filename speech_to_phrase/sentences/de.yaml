@@ -36,6 +36,7 @@ data:
   - "wie ist das Wetter"
   - sentences:
       - "wie ist das Wetter (für|in) {name}"
+      - "was für[ ein] Wetter (ist|hat es) in {name}"
     domains:
       - "weather"
 
@@ -43,8 +44,7 @@ data:
   - "[alle|die] (lichter|lampen) (an|ein|aus)(schalten|machen)"
   - "(schalt|mach)[e] [alle|die] (lichter|lampen) (an|ein|aus)"
   - "(schalt|mach)[e] [alle|die] (lichter|lampen) in [der|dem] {area} (an|ein|aus)"
-  - "schalt[e] {name} (an|ein|aus)"
-  - "[schalte ][ das]licht[er] [(an|ein|aus|einschalten|schalten|machen|ausschalten)]"
+  - "[schalte ][das ]licht[er] [(an|ein|aus|einschalten|schalten|machen|ausschalten)]"
 
   - "stell[e] [die] helligkeit [hier] auf {brightness} prozent"
   - "stell[e] [die] helligkeit von [der|dem] {area} auf {brightness} prozent"
@@ -52,14 +52,12 @@ data:
 
   - "stell[e] [die] lichter [hier] auf {color}"
   - "stell[e] [[die] farbe von den] lichtern [hier] auf {color}"
-  - "stell[e] [die] [farbe von [den]] {area} lichtern auf {color}"
-  - "stell[e] [die] {area} lichter auf {color}"
   - "stell[e] lichter in [der|dem] {area} auf {color}"
 
   # # lights (name)
   - sentences:
       - "stell[e] [die] helligkeit von [der|dem] {name} auf {brightness} prozent"
-      - "stell[e] [die] {name} helligkeit auf {brightness} prozent"
+      - "[die] {name} helligkeit auf {brightness} prozent"
       - "{name} auf {brightness} prozent"
     domains:
       - "light"
@@ -67,7 +65,6 @@ data:
 
   - sentences:
       - "stell[e] [die] [farbe von [der|dem]] {name} auf {color}"
-      - "stell[e] [die] {name} [farbe] auf {color}"
       - "{name} [farbe] auf {color}"
     domains:
       - "light"
@@ -79,8 +76,8 @@ data:
   - "[die] (jalousien|vorhänge|fenster|rollläden) (in [der|dem]| im) {area} (öffnen|schließen)"
   - "[die] {area} (jalousien|vorhänge|fenster|rollläden) (öffnen|schließen)"
   - sentences:
-      - "(öffne|schließ[e]) [den|die] {name}"
-      - "(öffne|schließ[e]) [den|die] {name} in [der|dem] {area}"
+      - "(öffne|schließ[e]) [den|die|das] {name}"
+      - "(öffne|schließ[e]) [den|die|das] {name} in [der|dem] {area}"
       - "ist [der|die|das] {name} (offen|geschlossen)"
     domains:
       - "cover"
@@ -95,8 +92,6 @@ data:
   # generic on/off
   - sentences:
       - "(schalt|mach)[e] [den|die|das] {name} (an|ein|aus)"
-      - "(schalt|mach)[e] (an|ein|aus) [den|die|das] {name}"
-      - "(schalt|mach)[e] [den|die|das] {name} (an|ein|aus) in [der|dem] {area}"
       - "(schalt|mach)[e] [den|die|das] {name} in [der|dem] {area} (an|ein|aus)"
     domains:
       - "light"
@@ -108,7 +103,6 @@ data:
   # scripts
   - sentences:
       - "aktiviere {name} Skript"
-      - "starte[ das] {name} [Skript]"
     domains:
       - "script"
   
@@ -142,29 +136,26 @@ data:
   - "wie lange läuft (der|mein) Timer noch"
 
   # Medien
-  - "(pause|fortsetzen)"
-  - "nächster [(Titel|Eintrag)]"
-  - "überspringe [[diesen ](Titel|Song)]"
+  - "(pause|Weiter|fortsetzen)"
+  - "nächster [(Titel|Song|Eintrag)]"
   - sentences:
       - "(pause|fortsetzen) [den] {name}"
       - "nächster [(Titel|Eintrag)] auf [dem] {name}"
-      - "überspringe [[den ](Titel|Song)] auf [dem] {name}"
+      - "überspringe (das|dieses) Lied auf [dem] {name}"
     domains:
       - "media_player"
 
   # temperature
   - "wie[ (hoch|niedrig)] ist die temperatur"
   - "wie[ (hoch|niedrig)] ist die temperatur (in|im) [der|dem] {area}"
-  - "wie[ (hoch|niedrig)] ist die {area} temperatur"
+  - "wie (warm|kalt) ist es[ hier]"
   - sentences:
-      - "wie (warm|kalt) ist es[ hier]"
-      - "wie warm ist [(der|die|das)] {name}"  
+      - "wie warm ist [(der|die|das)] {name}"
     domains:
       - "climate"
 
   # sensors
   - sentences:
-      - "wie[ (hoch|niedrig)] ist die {name} temperatur"
       - "wie[ (hoch|niedrig)] ist die temperatur von [der|dem] {name}"
     domains:
       - "sensor"
