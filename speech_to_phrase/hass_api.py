@@ -249,8 +249,14 @@ class HomeAssistantInfo:
     pipeline_languages: Set[str] = field(default_factory=set)
 
 
-async def get_hass_info(token: str, uri: str) -> HomeAssistantInfo:
-    """Use HA websocket API to get exposed entities/areas/floors."""
+async def get_hass_info(
+    token: str, uri: str, unix_socket: Optional[str] = None
+) -> HomeAssistantInfo:
+    """Use HA websocket API to get exposed entities/areas/floors.
+
+    The websocket is reached over unix_socket if given, and over the network
+    otherwise. In both cases uri provides the path of the websocket API.
+    """
     things = Things()
     pipeline_languages: Set[str] = set()
 
@@ -261,20 +267,25 @@ async def get_hass_info(token: str, uri: str) -> HomeAssistantInfo:
         current_id += 1
         return current_id
 
-    async with aiohttp.ClientSession() as session:
+    connector: Optional[aiohttp.BaseConnector] = None
+    if unix_socket:
+        connector = aiohttp.UnixConnector(path=unix_socket)
+
+    async with aiohttp.ClientSession(connector=connector) as session:
         async with session.ws_connect(uri, max_msg_size=0) as websocket:
-            # Authenticate
+            # Authenticate, unless the server already accepted the connection
+            # (Home Assistant does for a Unix socket that identifies the client)
             msg = await websocket.receive_json()
-            assert msg["type"] == "auth_required", msg
+            if msg["type"] == "auth_required":
+                await websocket.send_json(
+                    {
+                        "type": "auth",
+                        "access_token": token,
+                    }
+                )
 
-            await websocket.send_json(
-                {
-                    "type": "auth",
-                    "access_token": token,
-                }
-            )
+                msg = await websocket.receive_json()
 
-            msg = await websocket.receive_json()
             assert msg["type"] == "auth_ok", msg
 
             # Get system language

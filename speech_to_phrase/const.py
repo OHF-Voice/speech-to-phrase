@@ -70,6 +70,7 @@ class Settings:
         shared_lists_path: Optional[Path] = None,
         default_language: str = Language.ENGLISH.value,
         volume_multiplier: float = 1.0,
+        hass_unix_socket: Optional[str] = None,
     ) -> None:
         """Initialize settings."""
         self.models_dir = Path(models_dir)
@@ -78,6 +79,7 @@ class Settings:
         self.custom_sentences_dirs = [Path(d) for d in custom_sentences_dirs]
         self.hass_token = hass_token
         self.hass_websocket_uri = hass_websocket_uri
+        self.hass_unix_socket = hass_unix_socket
         self.retrain_on_connect = retrain_on_connect
 
         if not sentences_dir:

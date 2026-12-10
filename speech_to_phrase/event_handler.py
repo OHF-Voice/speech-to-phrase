@@ -251,7 +251,9 @@ class SpeechToPhraseEventHandler(AsyncEventHandler):
         """Get HA info and retrain model."""
         try:
             hass_info = await get_hass_info(
-                token=self.settings.hass_token, uri=self.settings.hass_websocket_uri
+                token=self.settings.hass_token,
+                uri=self.settings.hass_websocket_uri,
+                unix_socket=self.settings.hass_unix_socket,
             )
             await train(model, self.settings, hass_info.things)
         except Exception:
