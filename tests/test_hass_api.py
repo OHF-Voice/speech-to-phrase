@@ -1,9 +1,13 @@
 """Tests for Home Assistant API."""
 
+import json
+import tempfile
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple, Union
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from aiohttp import web
 
 from speech_to_phrase.hass_api import Entity, Things, get_hass_info
 
@@ -745,3 +749,100 @@ async def test_automation_script_answers() -> None:
     with patch("aiohttp.ClientSession", return_value=_make_session(mock_websocket)):
         ha_info = await get_hass_info("<token>", "<url>")
         assert set(ha_info.things.extra_sentences) == {"answer 1", "answer 2"}
+
+
+# Results of the commands get_hass_info sends when nothing is exposed
+_EMPTY_RESULTS: Dict[str, Any] = {
+    "get_config": {"language": "en"},
+    "assist_pipeline/pipeline/list": {"pipelines": [{"stt_language": "nl"}]},
+    "homeassistant/expose_entity/list": {"exposed_entities": {}},
+    "get_states": [],
+    "config/floor_registry/list": [],
+    "config/area_registry/list": [],
+    "config/entity_registry/get_entries": {},
+    "conversation/sentences/list": {"trigger_sentences": []},
+}
+
+
+def _make_hass_app(auth_required: bool, auth_messages: List[Dict[str, Any]]):
+    """Create a minimal Home Assistant websocket API server.
+
+    With auth_required it asks for an access token first, like Home Assistant
+    does over the network. Without, it accepts the connection right away, like
+    Home Assistant does for a Unix socket that identifies the client.
+    """
+
+    async def handle_websocket(request: web.Request) -> web.WebSocketResponse:
+        websocket = web.WebSocketResponse()
+        await websocket.prepare(request)
+
+        if auth_required:
+            await websocket.send_json({"type": "auth_required"})
+            auth_messages.append(await websocket.receive_json())
+
+        await websocket.send_json({"type": "auth_ok"})
+
+        async for ws_msg in websocket:
+            msg = json.loads(ws_msg.data)
+            await websocket.send_json(
+                {
+                    "id": msg["id"],
+                    "type": "result",
+                    "success": True,
+                    "result": _EMPTY_RESULTS[msg["type"]],
+                }
+            )
+
+        return websocket
+
+    app = web.Application()
+    app.router.add_get("/api/websocket", handle_websocket)
+    return app
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("auth_required", [True, False])
+async def test_unix_socket(auth_required: bool) -> None:
+    """Test connecting over a Unix socket, with and without an auth exchange."""
+    auth_messages: List[Dict[str, Any]] = []
+    runner = web.AppRunner(_make_hass_app(auth_required, auth_messages))
+    await runner.setup()
+
+    # Not tmp_path: the path of a Unix socket has a short length limit
+    with tempfile.TemporaryDirectory(dir="/tmp") as temp_dir:
+        socket_path = str(Path(temp_dir) / "hass.sock")
+        await web.UnixSite(runner, socket_path).start()
+        try:
+            ha_info = await get_hass_info(
+                "<token>", "ws://localhost/api/websocket", unix_socket=socket_path
+            )
+        finally:
+            await runner.cleanup()
+
+    assert ha_info.system_language == "en"
+    assert ha_info.pipeline_languages == {"nl"}
+
+    if auth_required:
+        assert auth_messages == [{"type": "auth", "access_token": "<token>"}]
+    else:
+        assert not auth_messages
+
+
+@pytest.mark.asyncio
+async def test_tcp() -> None:
+    """Test connecting over the network."""
+    auth_messages: List[Dict[str, Any]] = []
+    runner = web.AppRunner(_make_hass_app(True, auth_messages))
+    await runner.setup()
+
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    try:
+        # pylint: disable=protected-access
+        port = site._server.sockets[0].getsockname()[1]  # type: ignore[union-attr]
+        ha_info = await get_hass_info("<token>", f"ws://127.0.0.1:{port}/api/websocket")
+    finally:
+        await runner.cleanup()
+
+    assert ha_info.system_language == "en"
+    assert auth_messages == [{"type": "auth", "access_token": "<token>"}]

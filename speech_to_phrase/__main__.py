@@ -40,12 +40,18 @@ async def main() -> None:
     )
     # Home Assistant
     parser.add_argument(
-        "--hass-token", required=True, help="Long-lived access token for Home Assistant"
+        "--hass-token",
+        default="",
+        help="Long-lived access token for Home Assistant (not needed if the websocket API does not ask for one)",
     )
     parser.add_argument(
         "--hass-websocket-uri",
         default="ws://homeassistant.local:8123/api/websocket",
         help="URI of Home Assistant websocket API",
+    )
+    parser.add_argument(
+        "--hass-unix-socket",
+        help="Path of a Unix socket to reach the websocket API over (the host in --hass-websocket-uri is not used)",
     )
     # Training
     parser.add_argument(
@@ -88,6 +94,7 @@ async def main() -> None:
             custom_sentences_dirs=args.custom_sentences_dir or [],
             hass_token=args.hass_token,
             hass_websocket_uri=args.hass_websocket_uri,
+            hass_unix_socket=args.hass_unix_socket,
             retrain_on_connect=args.retrain_on_connect,
             volume_multiplier=args.volume_multiplier,
         )
@@ -142,7 +149,9 @@ async def _retrain_once(state: State, force_retrain: bool = False) -> None:
         "Getting exposed things from Home Assistant (%s)", settings.hass_websocket_uri
     )
     hass_info = await get_hass_info(
-        token=settings.hass_token, uri=settings.hass_websocket_uri
+        token=settings.hass_token,
+        uri=settings.hass_websocket_uri,
+        unix_socket=settings.hass_unix_socket,
     )
     _LOGGER.debug("HA system language: %s", hass_info.system_language)
     if hass_info.pipeline_languages:
